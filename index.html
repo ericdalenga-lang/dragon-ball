@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header com navegação -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🐉 DRAGON BALL</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav class="nav" id="nav">
+                <ul>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#personagens" class="nav-link">Personagens</a></li>
+                    <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção 1: Home -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Bem-vindo ao Universo Dragon Ball</h2>
+                <p>Explore o mundo dos guerreiros mais fortes do universo</p>
+                <button class="btn btn-primary" onclick="document.getElementById('personagens').scrollIntoView({behavior: 'smooth'})">
+                    Conheça os Personagens
+                </button>
+            </div>
+            <div class="hero-image">
+                <img src="1.webp" alt="Dragon Ball">
+            </div>
+        </section>
+
+        <!-- Seção 2: Personagens -->
+        <section id="personagens" class="personagens">
+            <div class="container">
+                <h2>Principais Personagens</h2>
+                <div class="personagens-grid">
+                    <div class="card">
+                        <img src="images/goku.jpg" alt="Goku">
+                        <h3>Son Goku</h3>
+                        <p>O Saiajin mais poderoso e herói da série. Sempre em busca de novos desafios.</p>
+                        <span class="poder">Poder: ⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="card">
+                        <img src="images/vegeta.jpg" alt="Vegeta">
+                        <h3>Vegeta</h3>
+                        <p>O Príncipe dos Saiyajins. Rivaldade lendária com Goku.</p>
+                        <span class="poder">Poder: ⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="card">
+                        <img src="images/gohan.jpg" alt="Gohan">
+                        <h3>Son Gohan</h3>
+                        <p>Filho de Goku. Guerreiro relutante com imenso potencial.</p>
+                        <span class="poder">Poder: ⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="card">
+                        <img src="images/freezer.jpg" alt="Freezer">
+                        <h3>Freezer</h3>
+                        <p>Tirano Cósmico. Um dos vilões mais icônicos do anime.</p>
+                        <span class="poder">Poder: ⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="card">
+                        <img src="images/piccolo.jpg" alt="Piccolo">
+                        <h3>Piccolo</h3>
+                        <p>Namekuseijin poderoso. De vilão a aliado confiável.</p>
+                        <span class="poder">Poder: ⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="card">
+                        <img src="images/krillin.jpg" alt="Krillin">
+                        <h3>Krillin</h3>
+                        <p>Melhor amigo de Goku. Lealdade e determinação inquebrantáveis.</p>
+                        <span class="poder">Poder: ⭐⭐⭐</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: Quiz Interativo -->
+        <section id="quiz" class="quiz">
+            <div class="container">
+                <h2>Quiz: Quanto você sabe sobre Dragon Ball?</h2>
+                <div class="quiz-container">
+                    <div id="quizContent">
+                        <div class="question">
+                            <p><strong>Pergunta 1:</strong> Qual é a transformação mais poderosa de Goku?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q1" value="errada"> Ultra Instinto Imperfeito</label>
+                                <label><input type="radio" name="q1" value="correta"> Ultra Instinto Perfeito</label>
+                                <label><input type="radio" name="q1" value="errada"> Super Saiajin 4</label>
+                                <label><input type="radio" name="q1" value="errada"> Super Saiajin Blue</label>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <p><strong>Pergunta 2:</strong> Quantas esferas do dragão existem?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q2" value="errada"> 5</label>
+                                <label><input type="radio" name="q2" value="errada"> 6</label>
+                                <label><input type="radio" name="q2" value="correta"> 7</label>
+                                <label><input type="radio" name="q2" value="errada"> 9</label>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <p><strong>Pergunta 3:</strong> Qual é o nome da raça alienígena de Goku?</p>
+                            <div class="options">
+                                <label><input type="radio" name="q3" value="errada"> Kryptonianos</label>
+                                <label><input type="radio" name="q3" value="correta"> Saiyajins</label>
+                                <label><input type="radio" name="q3" value="errada"> Namekuseijins</label>
+                                <label><input type="radio" name="q3" value="errada"> Androide</label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="verificarQuiz()">Verificar Respostas</button>
+                    </div>
+                    <div id="quizResult" class="quiz-result" style="display: none;">
+                        <p id="resultText"></p>
+                        <button class="btn btn-primary" onclick="resetarQuiz()">Tentar Novamente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Contato -->
+        <section id="contato" class="contato">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <form class="form" onsubmit="enviarFormulario(event)">
+                    <div class="form-group">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem:</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </form>
+                <div id="mensagemSucesso" class="sucesso" style="display: none;">
+                    ✓ Mensagem enviada com sucesso!
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Dragon Ball Universe. Todos os direitos reservados.</p>
+            <p>Feito com 💛 para fãs de Dragon Ball</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
